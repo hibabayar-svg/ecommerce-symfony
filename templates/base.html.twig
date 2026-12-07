@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HIBA{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --dark:         #0C0420;
+            --purple:       #5D3C64;
+            --mauve:        #7B466A;
+            --light-purple: #9F6496;
+            --pink:         #D391B0;
+            --light-pink:   #BA6E8F;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Georgia',serif; background:#fff; color:var(--dark); padding-top:72px; }
+
+        /* NAVBAR */
+        .navbar { background:var(--dark) !important; padding:12px 30px; }
+        .navbar-brand { color:var(--pink) !important; font-size:20px; letter-spacing:4px; font-weight:bold; line-height:1.1; }
+        .navbar-brand small { display:block; font-size:8px; letter-spacing:3px; color:var(--light-pink); }
+        .nav-link { color:#fff !important; font-size:12px; letter-spacing:1px; margin:0 6px; transition:color .3s; }
+        .nav-link:hover { color:var(--pink) !important; }
+        .search-input { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:20px; padding:5px 15px; color:#fff; font-size:12px; width:160px; }
+        .search-input::placeholder { color:rgba(255,255,255,.45); }
+        .search-input:focus { outline:none; border-color:var(--pink); }
+        .nav-icon { color:#fff; font-size:17px; margin-left:14px; position:relative; text-decoration:none; transition:color .3s; }
+        .nav-icon:hover { color:var(--pink); }
+        .badge-count { position:absolute; top:-7px; right:-8px; background:var(--pink); color:#fff; border-radius:50%; width:15px; height:15px; font-size:9px; display:flex; align-items:center; justify-content:center; }
+
+        /* FOOTER */
+        footer { background:var(--dark); color:#aaa; padding:50px 0 20px; margin-top:80px; }
+        footer h5 { color:var(--pink); letter-spacing:2px; font-size:13px; margin-bottom:14px; }
+        footer a { color:#aaa; text-decoration:none; display:block; margin-bottom:7px; font-size:12px; transition:color .3s; }
+        footer a:hover { color:var(--pink); }
+        .footer-brand { font-size:26px; color:var(--pink); letter-spacing:4px; font-weight:bold; }
+        .footer-tagline { color:var(--light-pink); font-size:11px; font-style:italic; margin-top:4px; }
+        .footer-copy { border-top:1px solid rgba(255,255,255,.08); margin-top:30px; padding-top:14px; text-align:center; font-size:11px; color:#555; }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container-fluid px-4">
+    <input type="text" class="search-input me-3" placeholder="🔍 Rechercher...">
+
+    <a class="navbar-brand mx-auto" href="{{ path('app_home') }}">
+      HIBA <small>COSMETICS</small>
+    </a>
+
+    <div class="d-flex align-items-center">
+      <a class="nav-link" href="{{ path('app_home') }}">HOME</a>
+      <a class="nav-link" href="#">ABOUT US</a>
+      <a class="nav-link" href="{{ path('app_shop') }}">SHOP</a>
+      <a class="nav-link" href="#">CONTACT US</a>
+
+      {# Wishlist #}
+      <a class="nav-icon" href="{{ path('wishlist_show') }}" title="Wishlist">
+        <i class="far fa-heart"></i>
+        {% set wishCount = app.session.get('wishlist') ? app.session.get('wishlist')|length : 0 %}
+        {% if wishCount > 0 %}
+          <span class="badge-count">{{ wishCount }}</span>
+        {% endif %}
+      </a>
+
+      {# Panier #}
+      <a class="nav-icon" href="{{ path('cart_show') }}" title="Panier">
+        <i class="fas fa-shopping-bag"></i>
+        {% set cartCount = app.session.get('cart') ? app.session.get('cart')|length : 0 %}
+        {% if cartCount > 0 %}
+          <span class="badge-count">{{ cartCount }}</span>
+        {% endif %}
+      </a>
+
+      {# Logout #}
+      <a class="nav-icon" href="{{ path('app_logout') }}" title="Déconnexion">
+        <i class="far fa-user"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+{% block body %}{% endblock %}
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3 mb-4">
+        <div class="footer-brand">HIBA</div>
+        <div class="footer-tagline">The Grace of Beauty...<br>The Essence of Luxury</div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h5>CATEGORIES</h5>
+        <a href="#">Best Sellers</a>
+        <a href="#">New Collection</a>
+        <a href="#">Beauty Products</a>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h5>PRODUCTS</h5>
+        <a href="#">Mascara </a>
+        <a href="#">Lip Combos </a>
+        <a href="#">Fondation </a>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h5>ABOUT US</h5>
+        <p style="font-size:12px;color:#aaa;line-height:1.8;">
+          Enhance natural beauty and meet the highest international standards.
+        </p>
+      </div>
+    </div>
+    <div class="footer-copy">© 2025 HIBA Cosmetics. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block javascripts %}{% endblock %}
+</body>
+</html>

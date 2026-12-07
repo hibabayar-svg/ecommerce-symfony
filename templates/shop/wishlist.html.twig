@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+{% block title %}Ma Wishlist - HIBA{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .wish-container { max-width:750px; margin:40px auto; padding:0 20px; }
+    .wish-title { font-size:26px; letter-spacing:4px; color:var(--dark); margin-bottom:30px; }
+    .wish-item {
+        display:flex; align-items:center; gap:20px;
+        padding:18px 0; border-bottom:1px solid #f0e6ee;
+    }
+    .wish-item img { width:80px; height:80px; object-fit:cover; border-radius:10px; }
+    .wish-item .info { flex:1; }
+    .wish-item .info .name  { font-size:14px; font-weight:bold; color:var(--dark); }
+    .wish-item .info .price { color:var(--light-purple); font-weight:bold; margin-top:4px; }
+    .btn-remove {
+        background:none; border:none; color:#ccc; font-size:20px;
+        cursor:pointer; transition:color .3s; line-height:1; text-decoration:none;
+    }
+    .btn-remove:hover { color:var(--pink); }
+    .btn-to-cart {
+        padding:8px 16px; border:none; border-radius:20px;
+        background:var(--dark); color:#fff; font-size:11px;
+        text-decoration:none; transition:background .3s; white-space:nowrap;
+    }
+    .btn-to-cart:hover { background:var(--purple); color:#fff; }
+    .empty-msg { text-align:center; color:#aaa; margin-top:60px; font-size:16px; }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="wish-container">
+    <h2 class="wish-title">MA WISHLIST</h2>
+
+    {% if items is empty %}
+        <p class="empty-msg">🤍 Votre wishlist est vide.</p>
+        <a href="{{ path('app_shop') }}"
+           style="display:block;width:100%;margin-top:20px;padding:14px;border:none;border-radius:25px;background:var(--dark);color:#fff;text-align:center;text-decoration:none;letter-spacing:2px;font-size:14px;">
+            ALLER AU SHOP
+        </a>
+    {% else %}
+        {% for product in items %}
+        <div class="wish-item">
+            <img src="{{ asset('images/products/' ~ product.image) }}"
+                 alt="{{ product.name }}"
+                 onerror="this.src='https://placehold.co/80x80/D391B0/fff?text=V'">
+            <div class="info">
+                <div class="name">{{ product.name }}</div>
+                <div class="price">{{ (product.price / 100)|number_format(2) }} TND</div>
+            </div>
+            <a href="{{ path('wishlist_to_cart', {id: product.id}) }}" class="btn-to-cart">
+                <i class="fas fa-shopping-bag me-1"></i> Ajouter au panier
+            </a>
+            <a href="{{ path('wishlist_remove', {id: product.id}) }}" class="btn-remove" title="Supprimer">×</a>
+        </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

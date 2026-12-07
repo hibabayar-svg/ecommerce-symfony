@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon Panier - HIBA{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .cart-container { max-width:750px; margin:40px auto; padding:0 20px; }
+    .cart-title { font-size:26px; letter-spacing:4px; color:var(--dark); margin-bottom:30px; }
+    .cart-item {
+        display:flex; align-items:center; gap:20px;
+        padding:18px 0; border-bottom:1px solid #f0e6ee;
+    }
+    .cart-item img { width:80px; height:80px; object-fit:cover; border-radius:10px; }
+    .cart-item .info { flex:1; }
+    .cart-item .info .name { font-size:14px; font-weight:bold; color:var(--dark); }
+    .cart-item .info .qty  { font-size:12px; color:#999; margin-top:3px; }
+    .cart-item .info .price { color:var(--light-purple); font-weight:bold; margin-top:4px; }
+    .btn-remove {
+        background:none; border:none; color:#ccc; font-size:20px;
+        cursor:pointer; transition:color .3s; line-height:1;
+    }
+    .btn-remove:hover { color:var(--pink); }
+    .cart-total {
+        margin-top:25px; text-align:right;
+        font-size:18px; color:var(--dark); font-weight:bold;
+    }
+    .cart-total span { color:var(--light-purple); }
+    .btn-order {
+        display:block; width:100%; margin-top:20px;
+        padding:14px; border:none; border-radius:25px;
+        background:var(--dark); color:#fff; font-size:14px;
+        letter-spacing:2px; cursor:pointer; transition:background .3s; text-align:center;
+        text-decoration:none;
+    }
+    .btn-order:hover { background:var(--purple); color:#fff; }
+    .empty-msg { text-align:center; color:#aaa; margin-top:60px; font-size:16px; }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="cart-container">
+    <h2 class="cart-title">MON PANIER</h2>
+
+    {% if items is empty %}
+        <p class="empty-msg">🛍️ Votre panier est vide.</p>
+        <a href="{{ path('app_shop') }}" class="btn-order mt-4">ALLER AU SHOP</a>
+    {% else %}
+
+        {% for item in items %}
+        <div class="cart-item">
+            <img src="{{ asset('images/products/' ~ item.product.image) }}"
+                 alt="{{ item.product.name }}"
+                 onerror="this.src='https://placehold.co/80x80/9F6496/fff?text=V'">
+            <div class="info">
+                <div class="name">{{ item.product.name }}</div>
+                <div class="qty">Quantité : {{ item.qty }}</div>
+                <div class="price">{{ (item.product.price * item.qty / 100)|number_format(2) }} TND</div>
+            </div>
+            <a href="{{ path('cart_remove', {id: item.product.id}) }}" class="btn-remove" title="Supprimer">×</a>
+        </div>
+        {% endfor %}
+
+        <div class="cart-total">
+            Total : <span>{{ (total / 100)|number_format(2) }} TND</span>
+        </div>
+
+        <a href="#" class="btn-order">COMMANDER</a>
+
+    {% endif %}
+</div>
+{% endblock %}

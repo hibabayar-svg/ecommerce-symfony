@@ -1,0 +1,180 @@
+{% extends 'base.html.twig' %}
+{% block title %}Hiba - Accueil{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .hero {
+        background: linear-gradient(135deg, var(--dark) 0%, var(--purple) 55%, var(--mauve) 100%);
+        height: 480px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+    }
+    .hero h1 { font-size: 48px; letter-spacing: 5px; line-height: 1.2; }
+    .hero h1 span { color: var(--pink); }
+    .hero p { color: var(--pink); letter-spacing: 3px; font-size: 14px; margin-top: 10px; }
+    .btn-hero {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 12px 35px;
+        background: var(--pink);
+        color: #fff;
+        border-radius: 25px;
+        text-decoration: none;
+        letter-spacing: 2px;
+        font-size: 12px;
+        transition: background .3s;
+    }
+    .btn-hero:hover { background: var(--light-pink); color: #fff; }
+
+    .section-title { text-align:center; font-size:26px; letter-spacing:4px; color:var(--dark); margin-bottom:8px; }
+    .section-line  { width:50px; height:3px; background:var(--pink); margin:0 auto 35px; border-radius:2px; }
+
+    .prod-card {
+        border: none;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 18px rgba(93,60,100,.1);
+        transition: transform .3s, box-shadow .3s;
+        height: 100%;
+    }
+    .prod-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(93,60,100,.22); }
+    .prod-card img   { width:100%; height:220px; object-fit:cover; }
+    .prod-card .body { padding:18px; background:#fff; }
+    .prod-card .name  { font-size:14px; font-weight:bold; color:var(--dark); margin-bottom:5px; }
+    .prod-card .desc  { font-size:11px; color:#999; margin-bottom:10px; line-height:1.6; }
+    .prod-card .price { color:var(--light-purple); font-size:16px; font-weight:bold; margin-bottom:12px; }
+
+    .btn-cart {
+        display: block;
+        width: 100%;
+        padding: 9px;
+        border: none;
+        border-radius: 20px;
+        background: var(--dark);
+        color: #fff;
+        font-size: 11px;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: background .3s;
+        text-align: center;
+        text-decoration: none;
+    }
+    .btn-cart:hover    { background: var(--purple); color: #fff; }
+    .btn-cart.disabled { background:#ccc; color:#999; cursor:not-allowed; pointer-events:none; }
+
+    .strip {
+        background: var(--dark);
+        padding: 30px;
+        text-align: center;
+        color: var(--pink);
+        letter-spacing: 2px;
+        font-size: 13px;
+    }
+
+    .nc-section { background: linear-gradient(135deg,#f9f0f5,#efe8f5); padding: 60px 0; }
+
+    .btn-shop {
+        display: inline-block;
+        margin-top: 35px;
+        padding: 12px 35px;
+        background: var(--purple);
+        color: #fff;
+        border-radius: 25px;
+        text-decoration: none;
+        letter-spacing: 2px;
+        font-size: 12px;
+        transition: background .3s;
+    }
+    .btn-shop:hover { background: var(--dark); color:#fff; }
+</style>
+{% endblock %}
+
+{% block body %}
+
+{# ====== HERO ====== #}
+<div class="hero">
+  <div>
+    <h1>LET BEAUTY BE<br><span>WHAT YOU FEEL</span></h1>
+    <p>EXPLORE OUR COLLECTION</p>
+    <a href="{{ path('app_shop') }}" class="btn-hero">SHOP NOW</a>
+  </div>
+</div>
+
+{# ====== BEST SELLERS ====== #}
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title">BEST SELLERS</h2>
+    <div class="section-line"></div>
+    <div class="row g-4">
+      {% for product in bestSellers %}
+      <div class="col-md-4">
+        <div class="prod-card">
+          <img src="{{ asset('images/products/' ~ product.image) }}"
+               alt="{{ product.name }}"
+               onerror="this.src='https://placehold.co/300x220/9F6496/fff?text=Veloura'">
+          <div class="body">
+            <div class="name">{{ product.name }}</div>
+            <div class="desc">{{ product.description|slice(0,70) }}...</div>
+            <div class="price">{{ (product.price / 100)|number_format(2) }} TND</div>
+
+            {% if product.stock > 0 %}
+              <a href="{{ path('cart_add', {id: product.id}) }}" class="btn-cart">
+                <i class="fas fa-shopping-bag me-1"></i> Ajouter au panier
+              </a>
+            {% else %}
+              <a class="btn-cart disabled">Out of Stock</a>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ====== STRIP ====== #}
+<div class="strip">
+  ✦ &nbsp; HIBA COSMETICS &nbsp; · &nbsp; HIBA COSMETICS &nbsp; · &nbsp; HIBA COSMETICS &nbsp; ✦
+</div>
+
+{# ====== NEW COLLECTION ====== #}
+<section class="nc-section">
+  <div class="container">
+    <h2 class="section-title">NEW COLLECTION</h2>
+    <div class="section-line"></div>
+    <div class="row g-4">
+      {% for product in newCollection %}
+      <div class="col-md-4">
+        <div class="prod-card">
+          <img src="{{ asset('images/products/' ~ product.image) }}"
+               alt="{{ product.name }}"
+               onerror="this.src='https://placehold.co/300x220/D391B0/fff?text=Veloura'">
+          <div class="body">
+            <div class="name">{{ product.name }}</div>
+            <div class="desc">{{ product.description|slice(0,70) }}...</div>
+            <div class="price">{{ (product.price / 100)|number_format(2) }} TND</div>
+
+            {% if product.stock > 0 %}
+              <a href="{{ path('cart_add', {id: product.id}) }}" class="btn-cart">
+                <i class="fas fa-shopping-bag me-1"></i> Ajouter au panier
+              </a>
+            {% else %}
+              <a class="btn-cart disabled">Out of Stock</a>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center">
+      <a href="{{ path('app_shop') }}" class="btn-shop">VOIR TOUTE LA COLLECTION →</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

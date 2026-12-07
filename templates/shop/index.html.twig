@@ -1,0 +1,145 @@
+{% extends 'base.html.twig' %}
+{% block title %}Shop - HIBA{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .section-title { text-align:center; font-size:24px; letter-spacing:4px; color:var(--dark); margin-bottom:8px; }
+    .section-line  { width:50px; height:3px; background:var(--pink); margin:0 auto 35px; border-radius:2px; }
+
+    .prod-card { border:none; border-radius:14px; overflow:hidden; box-shadow:0 4px 18px rgba(93,60,100,.1); transition:transform .3s; height:100%; }
+    .prod-card:hover { transform:translateY(-5px); }
+    .prod-card img   { width:100%; height:210px; object-fit:cover; }
+    .prod-card .body { padding:16px; background:#fff; }
+    .prod-card .name { font-size:14px; font-weight:bold; color:var(--dark); margin-bottom:5px; }
+    .prod-card .desc { font-size:11px; color:#999; margin-bottom:10px; line-height:1.6; }
+    .prod-card .price { color:var(--light-purple); font-size:15px; font-weight:bold; margin-bottom:12px; }
+
+    .btn-cart {
+        flex:1; padding:9px; border:none; border-radius:20px;
+        background:var(--dark); color:#fff; font-size:11px;
+        letter-spacing:1px; cursor:pointer; transition:background .3s;
+    }
+    .btn-cart:hover { background:var(--purple); }
+    .btn-cart:disabled { background:#ccc; color:#999; cursor:not-allowed; }
+
+    .btn-wish {
+        width:38px; height:38px; border:1px solid var(--pink); border-radius:50%;
+        background:#fff; color:var(--pink); font-size:15px;
+        cursor:pointer; transition:all .3s; display:flex; align-items:center; justify-content:center;
+        text-decoration:none;
+    }
+    .btn-wish:hover { background:var(--pink); color:#fff; }
+
+    .category-section { padding:50px 0; }
+    .category-section:nth-child(even) { background:#faf5f8; }
+</style>
+{% endblock %}
+
+{% block body %}
+
+{# ====== C1 ====== #}
+<section class="category-section">
+  <div class="container">
+    <h2 class="section-title">FOUNDATION</h2>
+    <div class="section-line"></div>
+    <div class="row g-4">
+      {% for product in c1 %}
+      <div class="col-md-4">
+        <div class="prod-card">
+          <img src="{{ asset('images/products/' ~ product.image) }}" alt="{{ product.name }}"
+               onerror="this.src='https://placehold.co/300x210/9F6496/fff?text=Veloura'">
+          <div class="body">
+            <div class="name">{{ product.name }}</div>
+            <div class="desc">{{ product.description }}</div>
+            <div class="price">{{ (product.price / 100)|number_format(2) }} TND</div>
+            <div class="d-flex gap-2 align-items-center">
+              {% if product.stock > 0 %}
+                <a href="{{ path('cart_add', {id: product.id}) }}" class="btn-cart">
+                  <i class="fas fa-shopping-bag me-1"></i> Ajouter au panier
+                </a>
+              {% else %}
+                <button class="btn-cart" disabled>Out of Stock</button>
+              {% endif %}
+              <a href="{{ path('wishlist_add', {id: product.id}) }}" class="btn-wish" title="Wishlist">
+                <i class="far fa-heart"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ====== C2 ====== #}
+<section class="category-section">
+  <div class="container">
+    <h2 class="section-title">BLUSH</h2>
+    <div class="section-line"></div>
+    <div class="row g-4">
+      {% for product in c2 %}
+      <div class="col-md-4">
+        <div class="prod-card">
+          <img src="{{ asset('images/products/' ~ product.image) }}" alt="{{ product.name }}"
+               onerror="this.src='https://placehold.co/300x210/D391B0/fff?text=Veloura'">
+          <div class="body">
+            <div class="name">{{ product.name }}</div>
+            <div class="desc">{{ product.description }}</div>
+            <div class="price">{{ (product.price / 100)|number_format(2) }} TND</div>
+            <div class="d-flex gap-2 align-items-center">
+              {% if product.stock > 0 %}
+                <a href="{{ path('cart_add', {id: product.id}) }}" class="btn-cart">
+                  <i class="fas fa-shopping-bag me-1"></i> Ajouter au panier
+                </a>
+              {% else %}
+                <button class="btn-cart" disabled>Out of Stock</button>
+              {% endif %}
+              <a href="{{ path('wishlist_add', {id: product.id}) }}" class="btn-wish" title="Wishlist">
+                <i class="far fa-heart"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ====== C3 ====== #}
+<section class="category-section">
+  <div class="container">
+    <h2 class="section-title">Lip Liner</h2>
+    <div class="section-line"></div>
+    <div class="row g-4">
+      {% for product in c3 %}
+      <div class="col-md-4">
+        <div class="prod-card">
+          <img src="{{ asset('images/products/' ~ product.image) }}" alt="{{ product.name }}"
+               onerror="this.src='https://placehold.co/300x210/7B466A/fff?text=Veloura'">
+          <div class="body">
+            <div class="name">{{ product.name }}</div>
+            <div class="desc">{{ product.description }}</div>
+            <div class="price">{{ (product.price / 100)|number_format(2) }} TND</div>
+            <div class="d-flex gap-2 align-items-center">
+              {% if product.stock > 0 %}
+                <a href="{{ path('cart_add', {id: product.id}) }}" class="btn-cart">
+                  <i class="fas fa-shopping-bag me-1"></i> Ajouter au panier
+                </a>
+              {% else %}
+                <button class="btn-cart" disabled>Out of Stock</button>
+              {% endif %}
+              <a href="{{ path('wishlist_add', {id: product.id}) }}" class="btn-wish" title="Wishlist">
+                <i class="far fa-heart"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
